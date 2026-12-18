@@ -30,7 +30,7 @@ python3 verify_ledgers.py
 Reads directly from `data/` to reproduce:
 1. **300M Reach causal ablation & energy table** (`n = 20`, A100-40GB compiled fp16),
 2. **8-scale Reach (`22M–8B`) & 4-scale ObjectReach (`300M–8B`) crossover** with Holm-adjusted Wilcoxon `p`-values,
-3. **Separate Quadro RTX 8000 `B = 6` kernel profile** (`PackedW4Linear` Triton vs. FP16).
+3. **Separate Quadro RTX 8000 `B = 6` kernel profile** (`PackedW4Linear` Triton vs. FP16) and **simulated quantization sweep** (`300M` Ray-GN Reach, `n = 4`).
 
 ---
 
@@ -41,7 +41,7 @@ These planners and benchmark scripts run against the upstream frozen **RoboJEPA*
 | Benchmark | Entry Point | Core Implementation | Output Ledger in `data/` |
 |---|---|---|---|
 | **A100 batch roofline & 40 GB OOM sweep (`22M–8B`, 134 pts)** | `benchmarks/profile_predictor_batches.py` | `planners/run_client.py` (`_t_off_buf` `O(1)` KV-cache compile patch) | `data/batch_profile_a100_all8.json`, `data/effai_hardware_table.csv` |
-| **Offline $H{=}1$ anti-goal & $\pm 10\text{ cm}$ clipping probes** | `benchmarks/probe_h1_wrist.py` | `planners/probe_geometry.py` | `data/h1_probe_{300m_1b,4b,8b}.csv` |
+| **Offline `H=1` anti-goal & `±10 cm` clipping probes** | `benchmarks/probe_h1_wrist.py` | `planners/probe_geometry.py` | `data/h1_probe_{300m_1b,4b,8b}.csv` |
 | **Closed-loop `22M–8B` suite (2,563 eps) & CEM waterfall (280 eps)** | `benchmarks/run_final_suite.py` | `planners/ray_gn.py`, `planners/classical_gn.py`, `planners/planners.py` (`cem_roofline`) | `data/summary_metrics.csv`, `data/waterfall_summary_metrics.csv` |
 | **Paired Wilcoxon + Holm stats & 1 Hz GPU energy Pareto** | `benchmarks/analyze_final_results.py`, `benchmarks/analyze_effai_telemetry.py` | Paired setup-hash checks & 1 Hz `nvidia-smi` trapezoidal integration | `data/pairwise_stats.json`, `data/effai_pareto_table.csv`, `data/effai_telemetry_summary.json` |
 | **Separate RTX 8000 `PackedW4Linear` Triton kernel & W8/W4/W3/GPTQ** | `benchmarks/wave3_systems_bench.py`, `benchmarks/calibrate_gptq_fast.py` | `@triton.jit` group-64 `uint8` unpack + shared FP16 scratch GEMM | `data/rtx8000_quant_evidence.json` |
@@ -57,4 +57,4 @@ These planners and benchmark scripts run against the upstream frozen **RoboJEPA*
 ## Hardware Boundaries & Attribution
 
 - **Hardware & timing separation:** A100-SXM4-40GB ledgers report peak VRAM in **decimal GB** (`max_memory_allocated / 1e9`), separate warm steady-state time `t_st` from episode-1 cold compile (`83–330 s`; `91–192 s` on Reach/ObjectReach), and record exact matched telemetry episode counts (`n_episodes_window_matched`) in `data/effai_pareto_table.csv`. Quadro RTX 8000 (`sm_75`) measurements live strictly in `data/rtx8000_quant_evidence.json` (decimal MB weight storage, binary GiB peak allocation).
-- **Attribution:** The shared RoboCasa harness, canonical 20-setup rosters, baseline runs, and $\rho{=}0.10\text{ m}$ clipping diagnosis originate from a concurrent NYU ROB-GY 6323 group project (with J. Gupta, Y. Matarweh, S. Nilol, and M. Yan). Ray-GN, the `O(L)->O(1)` KV-cache compiler fix, `cem_roofline`, the `22M–8B` A100 saturation and 1 Hz energy suite, `PackedW4Linear` Triton kernel, RTX 8000 profiling, and quantization benchmarks are solo Efficient AI contributions.
+- **Attribution:** The shared RoboCasa harness, canonical 20-setup rosters, baseline runs, and `ρ = 0.10 m` clipping diagnosis originate from a concurrent NYU ROB-GY 6323 group project (with J. Gupta, Y. Matarweh, S. Nilol, and M. Yan). Ray-GN, the `O(L)->O(1)` KV-cache compiler fix, `cem_roofline`, the `22M–8B` A100 saturation and 1 Hz energy suite, `PackedW4Linear` Triton kernel, RTX 8000 profiling, and quantization benchmarks are solo Efficient AI contributions.
