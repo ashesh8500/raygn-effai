@@ -1,0 +1,43 @@
+# ObjectReach: one setup per line, "scene seed object". The seed fixes the start and the goal; with PAPER=1 the
+# kitchen is [1,2,3,4,5,6,8,9,10][scene], scene = seed % 9. Object = [banana, can, mug][seed % 3].
+# scripts/run.sh runs them with PAPER=1.
+0 180 banana
+0 189 banana
+0 477 banana
+0 981 banana
+1 208 can
+1 379 can
+1 442 can
+1 460 can
+1 640 can
+1 712 can
+1 991 can
+2 713 mug
+2 776 mug
+3 777 banana
+3 813 banana
+3 930 banana
+4 382 can
+4 391 can
+4 733 can
+4 940 can
+5 392 mug
+5 518 mug
+5 527 mug
+5 680 mug
+5 887 mug
+6 186 banana
+6 195 banana
+6 375 banana
+6 780 banana
+7 187 can
+7 214 can
+7 385 can
+7 403 can
+7 475 can
+7 736 can
+7 772 can
+7 808 can
+8 575 mug
+8 593 mug
+8 719 mug

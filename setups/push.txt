@@ -1,0 +1,43 @@
+# ObjectPush: one setup per line, "scene seed". The seed fixes the start and the goal; the target kitchen is the
+# scene, scene = seed % 10 (0 = kitchen 10).
+# scripts/run.sh runs them with PAPER=1.
+0 300
+0 360
+0 370
+0 540
+0 650
+0 770
+0 820
+0 840
+0 850
+1 261
+1 321
+1 661
+1 791
+2 142
+2 252
+2 562
+3 253
+3 443
+3 583
+3 973
+4 114
+4 154
+4 294
+4 654
+5 285
+5 405
+5 645
+5 755
+5 805
+6 156
+6 536
+6 716
+6 806
+6 876
+7 217
+7 227
+7 977
+8 908
+9 169
+9 729
