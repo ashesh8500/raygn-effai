@@ -54,7 +54,6 @@ These planners and benchmark scripts run against the upstream frozen **RoboJEPA*
 
 ---
 
-## Hardware Boundaries & Attribution
+## Hardware Boundaries
 
 - **Hardware & timing separation:** A100-SXM4-40GB ledgers report peak VRAM in **decimal GB** (`max_memory_allocated / 1e9`), separate warm steady-state time `t_st` from episode-1 cold compile (`83–330 s`; `91–192 s` on Reach/ObjectReach), and record exact matched telemetry episode counts (`n_episodes_window_matched`) in `data/effai_pareto_table.csv`. Quadro RTX 8000 (`sm_75`) measurements live strictly in `data/rtx8000_quant_evidence.json` (decimal MB weight storage, binary GiB peak allocation).
-- **Attribution:** The shared RoboCasa harness, canonical 20-setup rosters, baseline runs, and `ρ = 0.10 m` clipping diagnosis originate from a concurrent NYU ROB-GY 6323 group project (with J. Gupta, Y. Matarweh, S. Nilol, and M. Yan). Ray-GN, the `O(L)->O(1)` KV-cache compiler fix, `cem_roofline`, the `22M–8B` A100 saturation and 1 Hz energy suite, `PackedW4Linear` Triton kernel, RTX 8000 profiling, and quantization benchmarks are solo Efficient AI contributions.
