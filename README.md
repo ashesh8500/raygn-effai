@@ -1,6 +1,6 @@
 # Ray-GN Efficient AI Benchmarks
 
-Lean reference repository containing the planners, compiler/kernel code, canonical task rosters, and audited CSV/JSON data ledgers needed to inspect and recreate the benchmarks in *Faster Test-Time Planning for Frozen Visual World Models: Geometry, Hardware Saturation, and Faithfulness Across 22M–8B Predictors*.
+Lean reference repository containing the planners, compiler/kernel code, canonical task rosters, and audited CSV/JSON data ledgers needed to inspect and recreate the benchmarks in *Ray-GN: Hardware-Aware Forward-Only Planning in Frozen Visual World Models*.
 
 - **Author:** Ashesh Kaji (`ask9184@nyu.edu`)
 - **Course:** Efficient AI Computing: Algorithm and Implementation (NYU CSCI-GA.3033 / ECE-GY 9483, Fall 2026)
@@ -40,7 +40,7 @@ These planners and benchmark scripts run against the upstream frozen **RoboJEPA*
 
 | Benchmark | Entry Point | Core Implementation | Output Ledger in `data/` |
 |---|---|---|---|
-| **A100 batch roofline & 40 GB OOM sweep (`22M–8B`, 134 pts)** | `benchmarks/profile_predictor_batches.py` | `planners/run_client.py` (`_t_off_buf` `O(1)` KV-cache compile patch) | `data/batch_profile_a100_all8.json`, `data/effai_hardware_table.csv` |
+| **A100 batch roofline & 40 GB OOM sweep (`22M–8B`; 134 pts: 86 timings, 16 OOMs, 32 skips)** | `benchmarks/profile_predictor_batches.py` | `planners/run_client.py` (`_t_off_buf` `O(1)` KV-cache compile patch) | `data/batch_profile_a100_all8.json`, `data/effai_hardware_table.csv` |
 | **Offline `H=1` anti-goal & `±10 cm` clipping probes** | `benchmarks/probe_h1_wrist.py` | `planners/probe_geometry.py` | `data/h1_probe_{300m_1b,4b,8b}.csv` |
 | **Closed-loop `22M–8B` suite (2,563 eps) & CEM waterfall (280 eps)** | `benchmarks/run_final_suite.py` | `planners/ray_gn.py`, `planners/classical_gn.py`, `planners/planners.py` (`cem_roofline`) | `data/summary_metrics.csv`, `data/waterfall_summary_metrics.csv` |
 | **Paired Wilcoxon + Holm stats & 1 Hz GPU energy Pareto** | `benchmarks/analyze_final_results.py`, `benchmarks/analyze_effai_telemetry.py` | Paired setup-hash checks & 1 Hz `nvidia-smi` trapezoidal integration | `data/pairwise_stats.json`, `data/effai_pareto_table.csv`, `data/effai_telemetry_summary.json` |
